@@ -1,0 +1,6 @@
+[package]
+name = "dx-ir"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

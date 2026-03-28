@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dx playground</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+    <header>
+        <h1>dx playground</h1>
+        <div class="controls">
+            <label for="target-select">target</label>
+            <select id="target-select">
+                <option value="python" selected>python</option>
+                <option value="pytorch">pytorch</option>
+                <option value="jax">jax</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <div class="editors">
+            <div class="panel" id="panel-left">
+                <div class="panel-header">dx source</div>
+                <div id="editor-dx"></div>
+            </div>
+            <div class="divider"></div>
+            <div class="panel" id="panel-right">
+                <div class="panel-header">python output</div>
+                <div id="editor-py"></div>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div class="output-toolbar">
+                <button id="btn-run">Run &#9654;</button>
+                <span id="status-bar">ready</span>
+            </div>
+            <pre id="output"></pre>
+        </div>
+    </main>
+
+    <script type="module" src="playground.js"></script>
+</body>
+</html>

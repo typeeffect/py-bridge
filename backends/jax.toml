@@ -1,0 +1,82 @@
+# dx backend configuration: JAX
+# Edit this file to customize how dx transpiles to JAX.
+
+[backend]
+name = "jax"
+rules = "backends/jax_rules.dx"
+
+# ── Imports emitted at top of every generated file ──
+# numpy kept because JAX PRNG API differs; np.random.* stays as numpy
+[preamble]
+imports = [
+    "import time",
+    "import jax",
+    "import jax.numpy as jnp",
+    "from jax import grad, jit",
+    "from typing import NamedTuple",
+    "import numpy as np",
+]
+
+# ── np.* → jnp.* rewrites ──
+# np.random.* intentionally NOT rewritten (different PRNG model)
+[member_rewrites]
+"np.exp"    = "jnp.exp"
+"np.log"    = "jnp.log"
+"np.max"    = "jnp.max"
+"np.sum"    = "jnp.sum"
+"np.zeros"  = "jnp.zeros"
+"np.argmax" = "jnp.argmax"
+"np.array"  = "jnp.array"
+"np.ones"   = "jnp.ones"
+"np.tanh"   = "jnp.tanh"
+"np.sqrt"   = "jnp.sqrt"
+"np.mean"   = "jnp.mean"
+"np.triu"   = "jnp.triu"
+
+# ── Wrap np.random.* results in jnp.array() ──
+[call_wrapping]
+wrapper  = "jnp.array"
+patterns = [
+    "np.random.randn",
+    "np.random.rand",
+    "np.random.normal",
+    "np.random.uniform",
+    "np.random.randint",
+]
+
+# ── Strip duplicate numpy import (preamble already has it) ──
+[[strip_imports]]
+path  = ["numpy"]
+alias = "np"
+
+# ── Type annotation rewrites ──
+[type_rewrites]
+"Tensor" = "jnp.ndarray"
+
+# ── Derivative: d f(a,b,c) / d b → jax.grad(f, argnums=1)(a,b,c) ──
+[derivative]
+grad_function   = "jax.grad"
+argnums_keyword = "argnums"
+
+# ── NamedTuple __mul__ scalar guard ──
+[namedtuple_arithmetic]
+scalar_guard = "not isinstance(other, tuple)"
+
+# ── JIT-compile train_step for performance ──
+[jit]
+enabled   = true
+template  = "{name} = jit({name})"
+functions = ["train_step"]
+
+# ── Builtin expansions ──
+[builtin_expansions.load_mnist]
+comment = "MNIST data loading (expanded from load_mnist())"
+lines = [
+    'from torchvision import datasets as _datasets',
+    '_train_ds = _datasets.MNIST("./data", train=True, download=True)',
+    '_test_ds = _datasets.MNIST("./data", train=False, download=True)',
+    'train_images = jnp.array(_train_ds.data.numpy().reshape(-1, 784).astype(np.float32) / 255.0)',
+    'train_labels = jnp.array(_train_ds.targets.numpy())',
+    'test_images = jnp.array(_test_ds.data.numpy().reshape(-1, 784).astype(np.float32) / 255.0)',
+    'test_labels = jnp.array(_test_ds.targets.numpy())',
+]

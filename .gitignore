@@ -1,0 +1,14 @@
+.venv/
+target/
+data/
+o/
+o
+web/pkg/
+editors/vscode/node_modules/
+editors/vscode/out/
+editors/vscode/*.vsix
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

@@ -1,0 +1,49 @@
+{
+  "name": "dx-lang",
+  "displayName": "dx Language",
+  "description": "Language support for dx — type-checked Python superset for ML",
+  "version": "0.1.0",
+  "publisher": "dx-lang",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": [
+    "onLanguage:dx"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "dx",
+      "aliases": ["dx", "DX"],
+      "extensions": [".dx.py", ".dx"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "dx",
+      "scopeName": "source.dx",
+      "path": "./syntaxes/dx.tmLanguage.json"
+    }],
+    "configuration": {
+      "title": "dx",
+      "properties": {
+        "dx.lsp.path": {
+          "type": "string",
+          "default": "dx-lsp",
+          "description": "Path to dx-lsp binary"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0",
+    "esbuild": "^0.20.0"
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "esbuild src/extension.ts --bundle --outdir=out --platform=node --external:vscode --format=cjs",
+    "watch": "tsc -watch -p ./"
+  }
+}

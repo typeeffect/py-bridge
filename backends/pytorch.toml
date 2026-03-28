@@ -1,0 +1,80 @@
+# dx backend configuration: PyTorch
+# Edit this file to customize how dx transpiles to PyTorch.
+
+[backend]
+name = "pytorch"
+rules = "backends/pytorch_rules.dx"
+
+# ── Imports emitted at top of every generated file ──
+[preamble]
+imports = [
+    "import time",
+    "import torch",
+    "import torch.nn.functional as F",
+    "from torch.utils._pytree import register_pytree_node, tree_map",
+]
+
+# ── np.* → torch.* rewrites ──
+[member_rewrites]
+"np.exp"                = "torch.exp"
+"np.log"                = "torch.log"
+"np.max"                = "torch.max"
+"np.sum"                = "torch.sum"
+"np.zeros"              = "torch.zeros"
+"np.argmax"             = "torch.argmax"
+"np.array"              = "torch.tensor"
+"np.random.seed"        = "torch.manual_seed"
+"np.random.randn"       = "torch.randn"
+"np.random.permutation" = "torch.randperm"
+"np.ones"               = "torch.ones"
+"np.tanh"               = "torch.tanh"
+"np.sqrt"               = "torch.sqrt"
+"np.mean"               = "torch.mean"
+"np.triu"               = "torch.triu"
+
+# ── Call result wrapping (empty = no wrapping) ──
+[call_wrapping]
+wrapper  = ""
+patterns = []
+
+# ── Imports to strip from source (preamble replaces them) ──
+[[strip_imports]]
+path  = ["numpy"]
+alias = "np"
+
+# ── Type annotation rewrites ──
+[type_rewrites]
+"Tensor" = "torch.Tensor"
+
+# ── Derivative: d f(a,b,c) / d b → grad_function(f, argnums=1)(a,b,c) ──
+[derivative]
+grad_function   = "torch.func.grad"
+argnums_keyword = "argnums"
+
+# ── NamedTuple __mul__ scalar guard ──
+[namedtuple_arithmetic]
+scalar_guard = "not isinstance(other, tuple)"
+
+# ── Value class style: "pytree" = plain class + pytree registration (torch.compile-safe) ──
+[value_class]
+style = "pytree"
+
+# ── JIT compilation ──
+# With F.cross_entropy (no graph break), torch.compile works on train_step
+[jit]
+enabled   = true
+template  = "{name} = torch.compile({name})"
+functions = ["train_step"]
+
+# ── Builtin expansions ──
+[builtin_expansions.load_mnist]
+comment = "MNIST data loading (expanded from load_mnist())"
+lines = [
+    'from torchvision import datasets, transforms as _transforms',
+    '_train_ds = datasets.MNIST("./data", train=True, download=True, transform=_transforms.ToTensor())',
+    '_test_ds = datasets.MNIST("./data", train=False, download=True, transform=_transforms.ToTensor())',
+    'train_images = _train_ds.data.float().reshape(-1, 784) / 255.0',
+    'train_labels = _train_ds.targets',
+    'test_images = _test_ds.data.float().reshape(-1, 784) / 255.0',
+    'test_labels = _test_ds.targets',
+]

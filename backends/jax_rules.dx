@@ -1,0 +1,15 @@
+# JAX target-specific rewrites
+# Loaded automatically via backends/jax.toml [backend.rules]
+
+# ── MNIST rewrites ──
+
+rewrite cross_entropy(scores, label) for jax:
+    return -jnp.log(jax.nn.softmax(scores)[label] + 1e-12)
+
+# ── char_gpt rewrites ──
+
+rewrite gelu(x) for jax:
+    return jax.nn.gelu(x)
+
+rewrite softmax_rows(x) for jax:
+    return jax.nn.softmax(x, axis=-1)

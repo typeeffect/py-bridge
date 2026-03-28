@@ -1,0 +1,7 @@
+[package]
+name = "dx-parser"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }

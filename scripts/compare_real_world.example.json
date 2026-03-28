@@ -1,0 +1,37 @@
+{
+  "tool_defaults": {
+    "dx": {
+      "binary": "target/release/dx-cli"
+    },
+    "pyright": {
+      "binary": "pyright"
+    },
+    "mypy": {
+      "binary": "mypy"
+    }
+  },
+  "repos": [
+    {
+      "name": "dx-self-smoke",
+      "path": "..",
+      "tools": {
+        "dx": {
+          "args": [
+            "check",
+            "examples/hello.py"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "examples/hello.py"
+          ]
+        },
+        "mypy": {
+          "args": [
+            "examples/hello.py"
+          ]
+        }
+      }
+    }
+  ]
+}

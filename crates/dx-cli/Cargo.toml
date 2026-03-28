@@ -1,0 +1,15 @@
+[package]
+name = "dx-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }
+dx-parser = { path = "../dx-parser" }
+dx-check = { path = "../dx-check" }
+dx-emit = { path = "../dx-emit" }
+dx-lint = { path = "../dx-lint" }
+notify = "7"
+
+[dev-dependencies]
+tempfile = "3"

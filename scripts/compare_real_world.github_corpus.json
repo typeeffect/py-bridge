@@ -1,0 +1,153 @@
+{
+  "tool_defaults": {
+    "dx": {
+      "binary": "target/release/dx-cli"
+    },
+    "pyright": {
+      "binary": "pyright"
+    },
+    "mypy": {
+      "binary": "mypy"
+    }
+  },
+  "repos": [
+    {
+      "name": "pydantic",
+      "path": "/tmp/realworld-repos/pydantic",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "httpx",
+      "path": "/tmp/realworld-repos/httpx",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "rich",
+      "path": "/tmp/realworld-repos/rich",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "typer",
+      "path": "/tmp/realworld-repos/typer",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "fastapi",
+      "path": "/tmp/realworld-repos/fastapi",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "name": "urllib3",
+      "path": "/tmp/realworld-repos/urllib3",
+      "tools": {
+        "dx": {
+          "command": [
+            "python3",
+            "{config_dir}/dx_check_repo.py",
+            "{repo_path}"
+          ]
+        },
+        "pyright": {
+          "args": [
+            "."
+          ]
+        },
+        "mypy": {
+          "args": [
+            "."
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[package]
+name = "dx-lint"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }
+
+[dev-dependencies]
+dx-parser = { path = "../dx-parser" }

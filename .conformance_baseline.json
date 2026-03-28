@@ -1,0 +1,1019 @@
+{
+  "_directives_deprecated_library.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_enums_member_values.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_enums_members.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_protocols_modules1.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_protocols_modules2.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_qualifiers_final_annotation_1.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_qualifiers_final_annotation_2.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_explicit.py": {
+    "tp": 21,
+    "fp": 1,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_implicit.py": {
+    "tp": 22,
+    "fp": 3,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_newtype.py": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_recursive.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 7,
+    "missing_lines": [
+      38,
+      39,
+      50,
+      51,
+      52,
+      63,
+      69
+    ]
+  },
+  "aliases_type_statement.py": {
+    "tp": 29,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_typealiastype.py": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "aliases_variance.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "annotations_coroutines.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "annotations_forward_refs.py": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "annotations_generators.py": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "annotations_methods.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      42,
+      46
+    ]
+  },
+  "annotations_typeexpr.py": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "callables_annotation.py": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "callables_kwargs.py": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "callables_protocol.py": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "callables_subtyping.py": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "classes_classvar.py": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      50
+    ]
+  },
+  "classes_override.py": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_call_init.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_call_metaclass.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_call_new.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_call_type.py": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_callable.py": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "constructors_consistency.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      25
+    ]
+  },
+  "dataclasses_descriptors.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_final.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_frozen.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_hash.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_inheritance.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_kwonly.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_match_args.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_order.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_postinit.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_slots.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_transform_class.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_transform_converter.py": {
+    "tp": 9,
+    "fp": 3,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_transform_field.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_transform_func.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_transform_meta.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "dataclasses_usage.py": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_assert_type.py": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_cast.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_deprecated.py": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_no_type_check.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "missing_lines": [
+      15,
+      25,
+      26,
+      29
+    ]
+  },
+  "directives_reveal_type.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_type_checking.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_type_ignore.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_type_ignore_file1.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_type_ignore_file2.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "directives_version_platform.py": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 2,
+    "missing_lines": [
+      67,
+      74
+    ]
+  },
+  "enums_behaviors.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "missing_lines": [
+      27,
+      28,
+      31,
+      32,
+      44
+    ]
+  },
+  "enums_definition.py": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "enums_expansion.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      25,
+      53
+    ]
+  },
+  "enums_member_names.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "missing_lines": [
+      21,
+      22,
+      26,
+      30
+    ]
+  },
+  "enums_member_values.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 6,
+    "missing_lines": [
+      21,
+      22,
+      26,
+      54,
+      68,
+      96
+    ]
+  },
+  "enums_members.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      146,
+      147
+    ]
+  },
+  "exceptions_context_managers.py": {
+    "tp": 0,
+    "fp": 4,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_base_class.py": {
+    "tp": 1,
+    "fp": 2,
+    "fn": 6,
+    "missing_lines": [
+      26,
+      29,
+      30,
+      49,
+      61,
+      98
+    ]
+  },
+  "generics_basic.py": {
+    "tp": 10,
+    "fp": 5,
+    "fn": 3,
+    "missing_lines": [
+      157,
+      158,
+      208
+    ]
+  },
+  "generics_defaults.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      176,
+      177
+    ]
+  },
+  "generics_defaults_referential.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      37
+    ]
+  },
+  "generics_defaults_specialization.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_paramspec_basic.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_paramspec_components.py": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_paramspec_semantics.py": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_paramspec_specialization.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_scoping.py": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 8,
+    "missing_lines": [
+      15,
+      16,
+      19,
+      20,
+      49,
+      50,
+      53,
+      54
+    ]
+  },
+  "generics_self_advanced.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_self_attributes.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      26,
+      32
+    ]
+  },
+  "generics_self_basic.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_self_protocols.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      61,
+      64
+    ]
+  },
+  "generics_self_usage.py": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_syntax_compatibility.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      14,
+      26
+    ]
+  },
+  "generics_syntax_declarations.py": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_syntax_infer_variance.py": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      72
+    ]
+  },
+  "generics_syntax_scoping.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_type_erasure.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 5,
+    "missing_lines": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  },
+  "generics_typevartuple_args.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      80
+    ]
+  },
+  "generics_typevartuple_basic.py": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      45
+    ]
+  },
+  "generics_typevartuple_callable.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      26
+    ]
+  },
+  "generics_typevartuple_concat.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_typevartuple_overloads.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_typevartuple_specialization.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "missing_lines": [
+      109,
+      110,
+      121,
+      122,
+      127,
+      163
+    ]
+  },
+  "generics_typevartuple_unpack.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_upper_bound.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_variance.py": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "generics_variance_inference.py": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "historical_positional.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "literals_interactions.py": {
+    "tp": 12,
+    "fp": 1,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "literals_literalstring.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 3,
+    "missing_lines": [
+      74,
+      133,
+      170
+    ]
+  },
+  "literals_parameterizations.py": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "literals_semantics.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "namedtuples_define_class.py": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "namedtuples_define_functional.py": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "namedtuples_type_compat.py": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "namedtuples_usage.py": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "narrowing_typeguard.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "narrowing_typeis.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "overloads_basic.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      39
+    ]
+  },
+  "overloads_consistency.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "overloads_definitions.py": {
+    "tp": 37,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      175
+    ]
+  },
+  "overloads_evaluation.py": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_class_objects.py": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_definition.py": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_explicit.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_generic.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_merging.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_modules.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_recursive.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_runtime_checkable.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_self.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_subtyping.py": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "protocols_variance.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "qualifiers_annotated.py": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "qualifiers_final_annotation.py": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "qualifiers_final_decorator.py": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "specialtypes_any.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "specialtypes_never.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      85,
+      104
+    ]
+  },
+  "specialtypes_none.py": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "specialtypes_promotions.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "specialtypes_type.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "tuples_type_compat.py": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 13,
+    "missing_lines": [
+      75,
+      76,
+      80,
+      81,
+      85,
+      86,
+      101,
+      102,
+      107,
+      111,
+      112,
+      126,
+      129
+    ]
+  },
+  "tuples_type_form.py": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "tuples_unpacked.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_alt_syntax.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      44,
+      45
+    ]
+  },
+  "typeddicts_class_syntax.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_extra_items.py": {
+    "tp": 33,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_final.py": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_inheritance.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_operations.py": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 1,
+    "missing_lines": [
+      44
+    ]
+  },
+  "typeddicts_readonly.py": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_readonly_consistency.py": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_readonly_inheritance.py": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_readonly_kwargs.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_readonly_update.py": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_required.py": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeddicts_type_consistency.py": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 2,
+    "missing_lines": [
+      101,
+      126
+    ]
+  },
+  "typeddicts_usage.py": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "typeforms_typeform.py": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "missing_lines": []
+  },
+  "_meta": {
+    "timestamp": "2026-03-20 06:54:41",
+    "total_tp": 1098,
+    "total_fp": 26,
+    "total_fn": 102
+  }
+}

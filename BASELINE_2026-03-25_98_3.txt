@@ -1,0 +1,20 @@
+Baseline verified on 2026-03-25
+
+Command:
+DX=target/release/dx-cli VERBOSE=1 python3 scripts/conformance.py --strict /tmp/typing-conformance/conformance/tests/
+
+Results:
+Lenient (no false positives): 146 / 146 (100.0%)
+Strict (full conformance):   141 / 146 (96.6%)
+
+Expected errors (# E lines): 1105
+Correctly found:             1086 (98.3% recall)
+Missing (false negatives):   19
+Unexpected (false positives): 0
+
+Strict failures:
+- aliases_recursive.py: 7 missing
+- annotations_methods.py: 2 missing
+- directives_no_type_check.py: 4 missing
+- directives_version_platform.py: 4 missing
+- enums_member_values.py: 2 missing

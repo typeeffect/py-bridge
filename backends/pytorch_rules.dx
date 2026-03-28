@@ -1,0 +1,30 @@
+# PyTorch target-specific rewrites
+# Loaded automatically via backends/pytorch.toml [backend.rules]
+#
+# These replace dx function bodies when transpiling to PyTorch.
+# The original dx functions remain the default for other targets.
+
+# ── MNIST rewrites ──
+
+rewrite relu(x) for pytorch:
+    return F.relu(x)
+
+rewrite cross_entropy(scores, label) for pytorch:
+    return F.cross_entropy(scores.unsqueeze(0), label.unsqueeze(0))
+
+# ── char_gpt rewrites ──
+
+rewrite gelu(x) for pytorch:
+    return F.gelu(x)
+
+rewrite layer_norm(x, gamma, beta) for pytorch:
+    return F.layer_norm(x, [x.shape[1]], gamma, beta)
+
+rewrite softmax_rows(x) for pytorch:
+    return F.softmax(x, dim=-1)
+
+rewrite cross_entropy_seq(logits, targets) for pytorch:
+    return F.cross_entropy(logits, torch.tensor(targets))
+
+rewrite causal_mask(seq_len) for pytorch:
+    return torch.triu(torch.ones(seq_len, seq_len), diagonal=1) * -1e9

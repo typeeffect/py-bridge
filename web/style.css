@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1e1e2e;
+    --bg-surface: #252536;
+    --bg-panel: #1a1a2a;
+    --border: #3a3a5c;
+    --text: #cdd6f4;
+    --text-dim: #6c7086;
+    --accent: #89b4fa;
+    --accent-hover: #74a8fc;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --header-height: 48px;
+    --output-height: 200px;
+    --panel-header-height: 32px;
+}
+
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 16px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controls label {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.controls select {
+    background: var(--bg-panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.controls select:hover,
+.controls select:focus {
+    border-color: var(--accent);
+}
+
+/* Main layout */
+main {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--header-height));
+}
+
+/* Editors */
+.editors {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.panel-header {
+    height: var(--panel-header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+#editor-dx,
+#editor-py {
+    flex: 1;
+    overflow: auto;
+    background: var(--bg-panel);
+}
+
+#editor-dx .cm-editor,
+#editor-py .cm-editor {
+    height: 100%;
+}
+
+.divider {
+    width: 1px;
+    background: var(--border);
+    cursor: col-resize;
+    flex-shrink: 0;
+}
+
+.divider:hover {
+    background: var(--accent);
+    width: 3px;
+}
+
+/* Output */
+.output-section {
+    height: var(--output-height);
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.output-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+}
+
+#btn-run {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 4px;
+    padding: 5px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+#btn-run:hover {
+    background: var(--accent-hover);
+}
+
+#btn-run:active {
+    transform: scale(0.97);
+}
+
+#btn-run:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#status-bar {
+    font-size: 12px;
+    color: var(--text-dim);
+    flex: 1;
+    text-align: right;
+}
+
+#status-bar .errors {
+    color: var(--red);
+}
+
+#status-bar .warnings {
+    color: var(--yellow);
+}
+
+#output {
+    flex: 1;
+    overflow: auto;
+    padding: 8px 12px;
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg-panel);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+#output .stderr {
+    color: var(--red);
+}
+
+#output .info {
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 768px) {
+    .editors {
+        flex-direction: column;
+    }
+
+    .divider {
+        width: 100%;
+        height: 1px;
+        cursor: row-resize;
+    }
+
+    .divider:hover {
+        height: 3px;
+        width: 100%;
+    }
+
+    .panel {
+        flex: 1;
+    }
+}

@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dx-ir",
+    "crates/dx-parser",
+    "crates/dx-check",
+    "crates/dx-emit",
+    "crates/dx-cli",
+    "crates/dx-lsp",
+    "crates/dx-lint",
+    "crates/dx-python",
+    "crates/dx-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"

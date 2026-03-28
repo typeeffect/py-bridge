@@ -1,0 +1,16 @@
+[package]
+name = "dx-lsp"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "dx-lsp"
+path = "src/main.rs"
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }
+dx-parser = { path = "../dx-parser" }
+dx-check = { path = "../dx-check" }
+tower-lsp = "0.20"
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"

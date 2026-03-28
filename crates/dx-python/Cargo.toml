@@ -1,0 +1,16 @@
+[package]
+name = "dx-python"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "dx_lang"
+crate-type = ["cdylib"]
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }
+dx-parser = { path = "../dx-parser" }
+dx-check = { path = "../dx-check" }
+dx-emit = { path = "../dx-emit" }
+dx-lint = { path = "../dx-lint" }
+pyo3 = { version = "0.22", features = ["extension-module"] }

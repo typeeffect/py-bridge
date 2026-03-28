@@ -1,0 +1,10 @@
+[package]
+name = "dx-check"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dx-ir = { path = "../dx-ir" }
+dx-parser = { path = "../dx-parser" }
+
+[dev-dependencies]

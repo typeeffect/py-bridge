@@ -1,0 +1,646 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "dx",
+  "scopeName": "source.dx",
+  "patterns": [
+    { "include": "#dx-derivative" },
+    { "include": "#dx-rewrite" },
+    { "include": "#dx-comptime" },
+    { "include": "#dx-effect-decorator" },
+    { "include": "#dx-handler-decorator" },
+    { "include": "#dx-smooth-primitive-decorator" },
+    { "include": "#dx-compile-transform-decorator" },
+    { "include": "#dx-perform" },
+    { "include": "#dx-tensor-type" },
+    { "include": "#python-base" }
+  ],
+  "repository": {
+    "dx-derivative": {
+      "comment": "Leibniz derivative: d expr / d var",
+      "patterns": [
+        {
+          "comment": "d ... / d var -- the leading d keyword",
+          "match": "(?<=^|[\\s=(,])\\b(d)\\b(?=\\s)",
+          "captures": {
+            "1": { "name": "keyword.operator.derivative.dx" }
+          }
+        },
+        {
+          "comment": "/ d var -- the denominator part",
+          "match": "(/)\\s*(d)\\b\\s*([a-zA-Z_]\\w*)",
+          "captures": {
+            "1": { "name": "keyword.operator.derivative.slash.dx" },
+            "2": { "name": "keyword.operator.derivative.dx" },
+            "3": { "name": "variable.parameter.derivative.dx" }
+          }
+        }
+      ]
+    },
+
+    "dx-rewrite": {
+      "comment": "rewrite func(params) for target:",
+      "begin": "^(rewrite)\\b\\s+([a-zA-Z_]\\w*)\\s*(\\()",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.rewrite.dx" },
+        "2": { "name": "entity.name.function.dx" },
+        "3": { "name": "punctuation.definition.parameters.begin.dx" }
+      },
+      "end": "(\\))\\s+(for)\\s+([a-zA-Z_]\\w*)\\s*(:)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.parameters.end.dx" },
+        "2": { "name": "keyword.control.for.dx" },
+        "3": { "name": "entity.name.tag.target.dx" },
+        "4": { "name": "punctuation.separator.colon.dx" }
+      },
+      "patterns": [
+        { "include": "#python-parameters" }
+      ]
+    },
+
+    "dx-comptime": {
+      "comment": "comptime keyword (compile-time evaluation)",
+      "match": "\\b(comptime)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.comptime.dx" }
+      }
+    },
+
+    "dx-effect-decorator": {
+      "comment": "@effect decorator on class",
+      "match": "^\\s*(@)(effect)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.decorator.dx" },
+        "2": { "name": "entity.name.function.decorator.dx keyword.other.effect.dx" }
+      }
+    },
+
+    "dx-handler-decorator": {
+      "comment": "@handler decorator",
+      "match": "^\\s*(@)(handler)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.decorator.dx" },
+        "2": { "name": "entity.name.function.decorator.dx keyword.other.handler.dx" }
+      }
+    },
+
+    "dx-smooth-primitive-decorator": {
+      "comment": "@smooth_primitive decorator",
+      "match": "^\\s*(@)(smooth_primitive)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.decorator.dx" },
+        "2": { "name": "entity.name.function.decorator.dx keyword.other.smooth-primitive.dx" }
+      }
+    },
+
+    "dx-compile-transform-decorator": {
+      "comment": "@compile_transform(target=\"...\") decorator",
+      "begin": "^\\s*(@)(compile_transform)\\s*(\\()",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.decorator.dx" },
+        "2": { "name": "entity.name.function.decorator.dx keyword.other.compile-transform.dx" },
+        "3": { "name": "punctuation.definition.arguments.begin.dx" }
+      },
+      "end": "(\\))",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.arguments.end.dx" }
+      },
+      "patterns": [
+        {
+          "match": "(target)\\s*(=)",
+          "captures": {
+            "1": { "name": "variable.parameter.dx" },
+            "2": { "name": "keyword.operator.assignment.dx" }
+          }
+        },
+        { "include": "#python-strings" }
+      ]
+    },
+
+    "dx-perform": {
+      "comment": "perform keyword for algebraic effects",
+      "match": "\\b(perform)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.perform.dx" }
+      }
+    },
+
+    "dx-tensor-type": {
+      "comment": "Tensor[dim1, dim2, ...] type annotation with dimension highlighting",
+      "begin": "\\b(Tensor)\\s*(\\[)",
+      "beginCaptures": {
+        "1": { "name": "support.type.tensor.dx" },
+        "2": { "name": "punctuation.definition.typeparameters.begin.dx" }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.typeparameters.end.dx" }
+      },
+      "patterns": [
+        {
+          "comment": "Dimension number literal",
+          "match": "\\b(\\d+)\\b",
+          "captures": {
+            "1": { "name": "constant.numeric.dimension.dx" }
+          }
+        },
+        {
+          "comment": "Dimension variable (single lowercase letter)",
+          "match": "\\b([a-z])\\b",
+          "captures": {
+            "1": { "name": "variable.other.type.parameter.dx" }
+          }
+        },
+        {
+          "comment": "Dimension identifier (multi-char)",
+          "match": "\\b([a-z_]\\w+)\\b",
+          "captures": {
+            "1": { "name": "variable.other.type.parameter.dx" }
+          }
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.dx"
+        }
+      ]
+    },
+
+    "python-base": {
+      "comment": "Full Python grammar patterns (standalone, no external include)",
+      "patterns": [
+        { "include": "#python-comments" },
+        { "include": "#python-decorators" },
+        { "include": "#python-strings" },
+        { "include": "#python-fstrings" },
+        { "include": "#python-keywords" },
+        { "include": "#python-builtins" },
+        { "include": "#python-constants" },
+        { "include": "#python-numbers" },
+        { "include": "#python-function-def" },
+        { "include": "#python-class-def" },
+        { "include": "#python-function-call" },
+        { "include": "#python-operators" },
+        { "include": "#python-punctuation" },
+        { "include": "#python-self" },
+        { "include": "#python-magic-methods" },
+        { "include": "#python-types" },
+        { "include": "#python-identifiers" }
+      ]
+    },
+
+    "python-comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.dx",
+          "match": "#.*$"
+        }
+      ]
+    },
+
+    "python-decorators": {
+      "patterns": [
+        {
+          "begin": "^\\s*(@)([a-zA-Z_]\\w*(?:\\.[a-zA-Z_]\\w*)*)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.decorator.dx" },
+            "2": { "name": "entity.name.function.decorator.dx" }
+          },
+          "end": "(?=\\s|$|\\()",
+          "patterns": []
+        },
+        {
+          "begin": "^\\s*(@)([a-zA-Z_]\\w*(?:\\.[a-zA-Z_]\\w*)*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.decorator.dx" },
+            "2": { "name": "entity.name.function.decorator.dx" },
+            "3": { "name": "punctuation.definition.arguments.begin.dx" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.arguments.end.dx" }
+          },
+          "patterns": [
+            { "include": "#python-strings" },
+            { "include": "#python-numbers" },
+            { "include": "#python-constants" },
+            { "include": "#python-identifiers" }
+          ]
+        }
+      ]
+    },
+
+    "python-strings": {
+      "patterns": [
+        {
+          "comment": "Triple-quoted double string",
+          "name": "string.quoted.triple.double.dx",
+          "begin": "(\"\"\")",
+          "beginCaptures": { "1": { "name": "punctuation.definition.string.begin.dx" } },
+          "end": "(\"\"\")",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-string-escapes" }
+          ]
+        },
+        {
+          "comment": "Triple-quoted single string",
+          "name": "string.quoted.triple.single.dx",
+          "begin": "(''')",
+          "beginCaptures": { "1": { "name": "punctuation.definition.string.begin.dx" } },
+          "end": "(''')",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-string-escapes" }
+          ]
+        },
+        {
+          "comment": "Double-quoted string",
+          "name": "string.quoted.double.dx",
+          "begin": "(\")",
+          "beginCaptures": { "1": { "name": "punctuation.definition.string.begin.dx" } },
+          "end": "(\"|$)",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-string-escapes" }
+          ]
+        },
+        {
+          "comment": "Single-quoted string",
+          "name": "string.quoted.single.dx",
+          "begin": "(')",
+          "beginCaptures": { "1": { "name": "punctuation.definition.string.begin.dx" } },
+          "end": "('|$)",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-string-escapes" }
+          ]
+        }
+      ]
+    },
+
+    "python-fstrings": {
+      "patterns": [
+        {
+          "comment": "Triple-quoted f-string (double)",
+          "name": "string.quoted.triple.double.fstring.dx",
+          "begin": "(f)(\"\"\")",
+          "beginCaptures": {
+            "1": { "name": "storage.type.string.dx" },
+            "2": { "name": "punctuation.definition.string.begin.dx" }
+          },
+          "end": "(\"\"\")",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-fstring-interpolation" },
+            { "include": "#python-string-escapes" }
+          ]
+        },
+        {
+          "comment": "f-string (double-quoted)",
+          "name": "string.quoted.double.fstring.dx",
+          "begin": "(f)(\")",
+          "beginCaptures": {
+            "1": { "name": "storage.type.string.dx" },
+            "2": { "name": "punctuation.definition.string.begin.dx" }
+          },
+          "end": "(\"|$)",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-fstring-interpolation" },
+            { "include": "#python-string-escapes" }
+          ]
+        },
+        {
+          "comment": "f-string (single-quoted)",
+          "name": "string.quoted.single.fstring.dx",
+          "begin": "(f)(')",
+          "beginCaptures": {
+            "1": { "name": "storage.type.string.dx" },
+            "2": { "name": "punctuation.definition.string.begin.dx" }
+          },
+          "end": "('|$)",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.dx" } },
+          "patterns": [
+            { "include": "#python-fstring-interpolation" },
+            { "include": "#python-string-escapes" }
+          ]
+        }
+      ]
+    },
+
+    "python-fstring-interpolation": {
+      "begin": "(\\{)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.interpolation.begin.dx" } },
+      "end": "(\\})",
+      "endCaptures": { "1": { "name": "punctuation.definition.interpolation.end.dx" } },
+      "contentName": "meta.interpolation.dx",
+      "patterns": [
+        { "include": "#python-strings" },
+        { "include": "#python-numbers" },
+        { "include": "#python-constants" },
+        { "include": "#python-builtins" },
+        { "include": "#python-operators" },
+        { "include": "#python-function-call" },
+        { "include": "#python-identifiers" }
+      ]
+    },
+
+    "python-string-escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.dx",
+          "match": "\\\\(?:[abfnrtv\\\\\"'0]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|N\\{[^}]+\\}|[0-7]{1,3})"
+        },
+        {
+          "name": "constant.character.escape.newline.dx",
+          "match": "\\\\$"
+        }
+      ]
+    },
+
+    "python-keywords": {
+      "patterns": [
+        {
+          "comment": "Control flow keywords",
+          "name": "keyword.control.flow.dx",
+          "match": "\\b(if|elif|else|for|while|break|continue|return|pass|try|except|finally|raise|with|as|yield|await|async)\\b"
+        },
+        {
+          "comment": "Import keywords",
+          "name": "keyword.control.import.dx",
+          "match": "\\b(import|from)\\b"
+        },
+        {
+          "comment": "Logical operators",
+          "name": "keyword.operator.logical.dx",
+          "match": "\\b(and|or|not|in|is)\\b"
+        },
+        {
+          "comment": "Storage keywords",
+          "name": "keyword.other.dx",
+          "match": "\\b(del|global|nonlocal|assert|lambda)\\b"
+        },
+        {
+          "comment": "dx effect/handler keywords",
+          "name": "keyword.control.effect.dx",
+          "match": "\\b(perform|resume|handle)\\b"
+        }
+      ]
+    },
+
+    "python-builtins": {
+      "patterns": [
+        {
+          "comment": "Built-in functions",
+          "name": "support.function.builtin.dx",
+          "match": "\\b(abs|all|any|bin|bool|bytearray|bytes|callable|chr|classmethod|compile|complex|delattr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|locals|map|max|memoryview|min|next|object|oct|open|ord|pow|print|property|range|repr|reversed|round|set|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|vars|zip)\\b"
+        },
+        {
+          "comment": "Built-in exceptions",
+          "name": "support.type.exception.dx",
+          "match": "\\b(ArithmeticError|AssertionError|AttributeError|BaseException|BlockingIOError|BrokenPipeError|BufferError|BytesWarning|ChildProcessError|ConnectionAbortedError|ConnectionError|ConnectionRefusedError|ConnectionResetError|DeprecationWarning|EOFError|EnvironmentError|Exception|FileExistsError|FileNotFoundError|FloatingPointError|FutureWarning|GeneratorExit|IOError|ImportError|ImportWarning|IndentationError|IndexError|InterruptedError|IsADirectoryError|KeyError|KeyboardInterrupt|LookupError|MemoryError|ModuleNotFoundError|NameError|NotADirectoryError|NotImplemented|NotImplementedError|OSError|OverflowError|PendingDeprecationWarning|PermissionError|ProcessLookupError|RecursionError|ReferenceError|ResourceWarning|RuntimeError|RuntimeWarning|StopAsyncIteration|StopIteration|SyntaxError|SyntaxWarning|SystemError|SystemExit|TabError|TimeoutError|TypeError|UnboundLocalError|UnicodeDecodeError|UnicodeEncodeError|UnicodeError|UnicodeTranslationError|UnicodeWarning|UserWarning|ValueError|Warning|ZeroDivisionError)\\b"
+        }
+      ]
+    },
+
+    "python-constants": {
+      "patterns": [
+        {
+          "name": "constant.language.dx",
+          "match": "\\b(True|False|None|Ellipsis|NotImplemented|__debug__)\\b"
+        }
+      ]
+    },
+
+    "python-numbers": {
+      "patterns": [
+        {
+          "comment": "Hex integer",
+          "name": "constant.numeric.hex.dx",
+          "match": "\\b0[xX][0-9a-fA-F](_?[0-9a-fA-F])*\\b"
+        },
+        {
+          "comment": "Octal integer",
+          "name": "constant.numeric.oct.dx",
+          "match": "\\b0[oO][0-7](_?[0-7])*\\b"
+        },
+        {
+          "comment": "Binary integer",
+          "name": "constant.numeric.bin.dx",
+          "match": "\\b0[bB][01](_?[01])*\\b"
+        },
+        {
+          "comment": "Float with exponent",
+          "name": "constant.numeric.float.dx",
+          "match": "\\b(?:\\d(_?\\d)*\\.(_?\\d)*|\\d(_?\\d)*|\\.\\d(_?\\d)*)[eE][+-]?\\d(_?\\d)*\\b"
+        },
+        {
+          "comment": "Float",
+          "name": "constant.numeric.float.dx",
+          "match": "\\b\\d(_?\\d)*\\.(_?\\d)*\\b|\\.\\d(_?\\d)*\\b"
+        },
+        {
+          "comment": "Complex number",
+          "name": "constant.numeric.complex.dx",
+          "match": "\\b\\d(_?\\d)*[jJ]\\b"
+        },
+        {
+          "comment": "Decimal integer",
+          "name": "constant.numeric.integer.dx",
+          "match": "\\b(?:0|[1-9](_?\\d)*)\\b"
+        }
+      ]
+    },
+
+    "python-function-def": {
+      "comment": "Function definition",
+      "begin": "^\\s*(def)\\s+([a-zA-Z_]\\w*)",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.def.dx storage.type.function.dx" },
+        "2": { "name": "entity.name.function.dx" }
+      },
+      "end": "\\s*(:)",
+      "endCaptures": {
+        "1": { "name": "punctuation.separator.colon.dx" }
+      },
+      "patterns": [
+        { "include": "#python-function-params" },
+        { "include": "#python-return-type" }
+      ]
+    },
+
+    "python-function-params": {
+      "begin": "(\\()",
+      "beginCaptures": { "1": { "name": "punctuation.definition.parameters.begin.dx" } },
+      "end": "(\\))",
+      "endCaptures": { "1": { "name": "punctuation.definition.parameters.end.dx" } },
+      "patterns": [
+        {
+          "comment": "Parameter with type annotation",
+          "match": "([a-zA-Z_]\\w*)\\s*(:)\\s*",
+          "captures": {
+            "1": { "name": "variable.parameter.dx" },
+            "2": { "name": "punctuation.separator.annotation.dx" }
+          }
+        },
+        {
+          "comment": "Default value",
+          "match": "(=)",
+          "name": "keyword.operator.assignment.dx"
+        },
+        {
+          "comment": "Star args",
+          "match": "(\\*\\*|\\*)([a-zA-Z_]\\w*)",
+          "captures": {
+            "1": { "name": "keyword.operator.unpacking.dx" },
+            "2": { "name": "variable.parameter.dx" }
+          }
+        },
+        { "include": "#dx-tensor-type" },
+        { "include": "#python-types" },
+        { "include": "#python-strings" },
+        { "include": "#python-numbers" },
+        { "include": "#python-constants" },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.dx"
+        }
+      ]
+    },
+
+    "python-return-type": {
+      "comment": "Return type annotation (-> Type)",
+      "begin": "(->)",
+      "beginCaptures": { "1": { "name": "punctuation.separator.annotation.return.dx" } },
+      "end": "(?=:)",
+      "patterns": [
+        { "include": "#dx-tensor-type" },
+        { "include": "#python-types" },
+        { "include": "#python-identifiers" }
+      ]
+    },
+
+    "python-class-def": {
+      "comment": "Class definition",
+      "patterns": [
+        {
+          "comment": "Class with bases",
+          "begin": "^\\s*(class)\\s+([a-zA-Z_]\\w*)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.class.dx storage.type.class.dx" },
+            "2": { "name": "entity.name.type.class.dx" }
+          },
+          "end": "\\s*(:)",
+          "endCaptures": {
+            "1": { "name": "punctuation.separator.colon.dx" }
+          },
+          "patterns": [
+            {
+              "begin": "(\\()",
+              "beginCaptures": { "1": { "name": "punctuation.definition.inheritance.begin.dx" } },
+              "end": "(\\))",
+              "endCaptures": { "1": { "name": "punctuation.definition.inheritance.end.dx" } },
+              "patterns": [
+                { "include": "#python-identifiers" },
+                { "match": ",", "name": "punctuation.separator.comma.dx" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    "python-function-call": {
+      "comment": "Function call",
+      "match": "\\b([a-zA-Z_]\\w*)\\s*(?=\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.call.dx" }
+      }
+    },
+
+    "python-operators": {
+      "patterns": [
+        {
+          "comment": "Augmented assignment operators",
+          "name": "keyword.operator.assignment.augmented.dx",
+          "match": "\\+=|-=|\\*=|/=|//=|%=|\\*\\*=|@=|&=|\\|=|\\^=|<<=|>>="
+        },
+        {
+          "comment": "Assignment (= and :=)",
+          "name": "keyword.operator.assignment.dx",
+          "match": ":=|="
+        },
+        {
+          "comment": "Comparison operators",
+          "name": "keyword.operator.comparison.dx",
+          "match": "<=|>=|==|!=|<|>"
+        },
+        {
+          "comment": "Arithmetic operators",
+          "name": "keyword.operator.arithmetic.dx",
+          "match": "\\*\\*|//|\\+|-|\\*|/|%|@|~"
+        },
+        {
+          "comment": "Bitwise operators",
+          "name": "keyword.operator.bitwise.dx",
+          "match": "<<|>>|&|\\||\\^"
+        },
+        {
+          "comment": "Arrow for return type annotation",
+          "name": "punctuation.separator.annotation.return.dx",
+          "match": "->"
+        }
+      ]
+    },
+
+    "python-punctuation": {
+      "patterns": [
+        { "match": "\\(", "name": "punctuation.parenthesis.begin.dx" },
+        { "match": "\\)", "name": "punctuation.parenthesis.end.dx" },
+        { "match": "\\[", "name": "punctuation.bracket.begin.dx" },
+        { "match": "\\]", "name": "punctuation.bracket.end.dx" },
+        { "match": "\\{", "name": "punctuation.brace.begin.dx" },
+        { "match": "\\}", "name": "punctuation.brace.end.dx" },
+        { "match": ",", "name": "punctuation.separator.comma.dx" },
+        { "match": ":", "name": "punctuation.separator.colon.dx" },
+        { "match": ";", "name": "punctuation.separator.semicolon.dx" },
+        { "match": "\\.", "name": "punctuation.accessor.dot.dx" },
+        { "match": "\\.\\.\\.", "name": "constant.language.ellipsis.dx" }
+      ]
+    },
+
+    "python-self": {
+      "comment": "self and cls in methods",
+      "match": "\\b(self|cls)\\b",
+      "name": "variable.language.special.dx"
+    },
+
+    "python-magic-methods": {
+      "comment": "Dunder names",
+      "match": "\\b(__[a-zA-Z_]\\w*__)\\b",
+      "name": "support.function.magic.dx"
+    },
+
+    "python-types": {
+      "comment": "Common type names",
+      "match": "\\b(int|float|str|bool|bytes|list|dict|tuple|set|frozenset|complex|type|object|None)\\b",
+      "name": "support.type.dx"
+    },
+
+    "python-identifiers": {
+      "comment": "Identifiers (variables, etc.)",
+      "match": "\\b[a-zA-Z_]\\w*\\b",
+      "name": "variable.other.dx"
+    },
+
+    "python-parameters": {
+      "comment": "Simple parameter list for rewrite etc.",
+      "patterns": [
+        {
+          "match": "([a-zA-Z_]\\w*)",
+          "captures": { "1": { "name": "variable.parameter.dx" } }
+        },
+        { "match": ",", "name": "punctuation.separator.comma.dx" }
+      ]
+    }
+  }
+}

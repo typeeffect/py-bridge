@@ -1,0 +1,89 @@
+# dx backend configuration: PyTorch MPS (Apple Silicon GPU)
+# Transpiles dx to PyTorch with tensors on MPS device.
+#
+# Usage:
+#   dx transpile --target mps examples/mnist_full.py
+#   dx run --target mps examples/mnist_full.py
+
+[backend]
+name = "mps"
+rules = "backends/mps_rules.dx"
+
+# ── Imports ──
+[preamble]
+imports = [
+    "import time",
+    "import torch",
+    "import torch.nn.functional as F",
+    "from torch.utils._pytree import register_pytree_node, tree_map",
+    "device = torch.device('mps') if torch.backends.mps.is_available() else torch.device('cpu')",
+    "# Helper: move all tensors to MPS device",
+    "_orig_randn = torch.randn",
+    "_orig_zeros = torch.zeros",
+    "torch.randn = lambda *a, **kw: _orig_randn(*a, **kw).to(device)",
+    "torch.zeros = lambda *a, **kw: _orig_zeros(*a, **kw).to(device)",
+]
+
+# ── np.* → torch.* rewrites (same as pytorch, but zeros/randn get device) ──
+[member_rewrites]
+"np.exp"                = "torch.exp"
+"np.log"                = "torch.log"
+"np.max"                = "torch.max"
+"np.sum"                = "torch.sum"
+"np.zeros"              = "torch.zeros"
+"np.argmax"             = "torch.argmax"
+"np.array"              = "torch.tensor"
+"np.random.seed"        = "torch.manual_seed"
+"np.random.randn"       = "torch.randn"
+"np.random.permutation" = "torch.randperm"
+"np.ones"               = "torch.ones"
+"np.tanh"               = "torch.tanh"
+"np.sqrt"               = "torch.sqrt"
+"np.mean"               = "torch.mean"
+"np.triu"               = "torch.triu"
+
+# ── Call result wrapping (empty = no wrapping) ──
+[call_wrapping]
+wrapper  = ""
+patterns = []
+
+# ── Imports to strip ──
+[[strip_imports]]
+path  = ["numpy"]
+alias = "np"
+
+# ── Type annotation rewrites ──
+[type_rewrites]
+"Tensor" = "torch.Tensor"
+
+# ── Derivative ──
+[derivative]
+grad_function   = "torch.func.grad"
+argnums_keyword = "argnums"
+
+# ── NamedTuple scalar guard ──
+[namedtuple_arithmetic]
+scalar_guard = "not isinstance(other, tuple)"
+
+# ── Value class: pytree (torch.compile-safe) ──
+[value_class]
+style = "pytree"
+
+# ── JIT: torch.compile with MPS backend ──
+[jit]
+enabled   = true
+template  = "{name} = torch.compile({name})"
+functions = ["train_step"]
+
+# ── Builtin expansions ──
+[builtin_expansions.load_mnist]
+comment = "MNIST data loading on MPS device"
+lines = [
+    'from torchvision import datasets, transforms as _transforms',
+    '_train_ds = datasets.MNIST("./data", train=True, download=True, transform=_transforms.ToTensor())',
+    '_test_ds = datasets.MNIST("./data", train=False, download=True, transform=_transforms.ToTensor())',
+    'train_images = _train_ds.data.float().reshape(-1, 784).to(device) / 255.0',
+    'train_labels = _train_ds.targets.to(device)',
+    'test_images = _test_ds.data.float().reshape(-1, 784).to(device) / 255.0',
+    'test_labels = _test_ds.targets.to(device)',
+]

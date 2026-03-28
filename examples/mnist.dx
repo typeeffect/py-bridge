@@ -1,0 +1,91 @@
+# mnist.py — MNIST classifier in dx (Python superset)
+#
+# Direct translation of dx-03's mnist_clean.dx.  Transpiles to
+# runnable PyTorch and JAX via:
+#
+#   dx transpile --target pytorch examples/mnist.py
+#   dx transpile --target jax     examples/mnist.py
+#
+# dx extensions used:
+#   - Tensor[m, n] dimension types
+#   - d loss(net, x, label) / d net  (Leibniz derivative)
+#   - Value classes → NamedTuple with arithmetic (net - lr * grads)
+
+import numpy as np
+
+# ── Network ──
+
+class Net:
+    w1: Tensor[3, 4] = None
+    b1: Tensor[3] = None
+    w2: Tensor[2, 3] = None
+    b2: Tensor[2] = None
+
+def relu(x):
+    return x * (x > 0)
+
+def softmax(x):
+    e = np.exp(x - np.max(x))
+    return e / np.sum(e)
+
+def forward(net, x):
+    h = relu(net.w1 @ x + net.b1)
+    return softmax(net.w2 @ h + net.b2)
+
+def neg_log(probs, label):
+    return -np.log(probs[label] + 1e-12)
+
+def loss(net, x, label):
+    probs = forward(net, x)
+    return neg_log(probs, label)
+
+# ── Training data (toy: 4 → 3 → 2 classifier) ──
+
+x0 = np.array([1.0, 0.0, 1.0, 0.0])
+x1 = np.array([0.0, 1.0, 0.0, 1.0])
+x2 = np.array([1.0, 1.0, 0.0, 0.0])
+x3 = np.array([0.0, 0.0, 1.0, 1.0])
+inputs = [x0, x1, x2, x3]
+labels = [0, 1, 0, 1]
+
+# ── Init (constructor syntax for NamedTuple compatibility) ──
+
+np.random.seed(42)
+net = Net(
+    w1=np.random.randn(3, 4) * 0.5,
+    b1=np.zeros(3),
+    w2=np.random.randn(2, 3) * 0.5,
+    b2=np.zeros(2)
+)
+lr = 0.1
+
+print("training 4->3->2 net")
+
+# ── Training loop ──
+
+for epoch in range(100):
+    for i in range(len(inputs)):
+        x = inputs[i]
+        label = labels[i]
+        grads = d loss(net, x, label) / d net
+        net = net - lr * grads
+
+    if epoch % 20 == 0:
+        total_loss = 0.0
+        for i in range(len(inputs)):
+            total_loss = total_loss + loss(net, inputs[i], labels[i])
+        print(f"epoch {epoch}  loss {total_loss}")
+
+# ── Evaluate ──
+
+correct = 0
+for i in range(len(inputs)):
+    probs = forward(net, inputs[i])
+    pred = np.argmax(probs)
+    if pred == labels[i]:
+        correct = correct + 1
+
+if correct == 4:
+    print(f"converged ({correct}/4)")
+else:
+    print(f"not converged ({correct}/4)")
