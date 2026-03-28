@@ -28,3 +28,7 @@ This keeps the language core clean while preserving Python as a first-class fore
 ## Current Status
 
 This repository starts from the existing checker codebase and is intended to evolve into the dedicated Python bridge layer for `typeeffect`.
+
+See also:
+
+- `docs/PY_INTEROP_ARCHITECTURE.md`
